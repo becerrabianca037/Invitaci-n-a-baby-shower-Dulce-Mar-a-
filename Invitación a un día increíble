@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Shower de Dulce María</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FCF6F0',
+                        creamDark: '#F3E8DC',
+                        roseSoft: '#F6D2D6',
+                        roseMain: '#E898A2',
+                        roseDeep: '#D87A86',
+                        beigeGold: '#D9B99B',
+                        goldSoft: '#E5C38A',
+                        textWarm: '#7A5E52'
+                    },
+                    fontFamily: {
+                        script: ['Pacifico', 'cursive'],
+                        round: ['Fredoka', 'sans-serif'],
+                        body: ['Quicksand', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FCF6F0;
+            color: #7A5E52;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Animación suave de flotación */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        /* Partículas flotantes de fondo */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            animation: rise linear infinite;
+        }
+        @keyframes rise {
+            0% {
+                transform: translateY(105vh) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.4; }
+            85% { opacity: 0.4; }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* Tarjetas con efecto suave */
+        .soft-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 2px solid #F3E8DC;
+            box-shadow: 0 12px 30px -10px rgba(217, 185, 155, 0.35);
+        }
+        /* Mensaje Toast */
+        #toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-roseSoft selection:text-textWarm">
+
+    <!-- Contenedor de corazones y estrellas flotantes -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Mensaje Toast personalizado (sin usar alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-textWarm text-white px-5 py-3 rounded-2xl shadow-xl font-round text-sm opacity-0 pointer-events-none translate-y-4">
+        Mensaje
+    </div>
+
+    <!-- Contenedor principal centrado (ideal para móviles y escritorio) -->
+    <main class="relative z-10 max-w-md mx-auto px-5 py-8 flex flex-col gap-6">
+
+        <!-- 1. PORTADA / HERO -->
+        <header class="soft-card rounded-[2rem] p-6 pt-8 text-center relative overflow-hidden">
+            <!-- Lazo decorativo superior en SVG -->
+            <div class="w-28 mx-auto -mt-2 mb-2 animate-float">
+                <svg viewBox="0 0 160 80" class="w-full h-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M80 40 C55 10, 15 10, 20 40 C25 65, 60 55, 80 40Z" fill="#F6D2D6" stroke="#E898A2" stroke-width="3"/>
+                    <path d="M80 40 C105 10, 145 10, 140 40 C135 65, 100 55, 80 40Z" fill="#F6D2D6" stroke="#E898A2" stroke-width="3"/>
+                    <path d="M72 46 L52 76 L68 70 L78 78 L80 48Z" fill="#F6D2D6" stroke="#E898A2" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M88 46 L108 76 L92 70 L82 78 L80 48Z" fill="#F6D2D6" stroke="#E898A2" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="80" cy="40" r="10" fill="#E898A2"/>
+                </svg>
+            </div>
+
+            <p class="uppercase tracking-[0.2em] text-xs font-bold text-beigeGold mb-2">
+                Te invitamos al Baby Shower de
+            </p>
+
+            <!-- Coronita dorada -->
+            <div class="flex justify-center mb-1">
+                <i class="fa-solid fa-crown text-goldSoft text-2xl"></i>
+            </div>
+
+            <!-- Nombre de la bebé -->
+            <h1 class="font-script text-5xl sm:text-6xl text-roseMain leading-tight drop-shadow-sm mb-3">
+                Dulce<br>María
+            </h1>
+
+            <!-- Línea divisoria con corazón -->
+            <div class="flex items-center justify-center gap-3 my-3">
+                <span class="h-[2px] w-12 bg-roseSoft rounded-full"></span>
+                <i class="fa-solid fa-heart text-roseMain text-sm"></i>
+                <span class="h-[2px] w-12 bg-roseSoft rounded-full"></span>
+            </div>
+
+            <p class="text-sm font-medium text-textWarm/90 px-2">
+                Con mucha ilusión esperamos la llegada de nuestra princesita y queremos compartir este momento tan especial contigo.
+            </p>
+
+            <!-- Cuenta regresiva -->
+            <div class="mt-6 bg-cream rounded-2xl p-4 border border-creamDark">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-beigeGold mb-3">
+                    Falta muy poco para celebrar
+                </p>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="bg-white rounded-xl py-2 shadow-sm border border-creamDark">
+                        <span id="days" class="block font-round font-semibold text-2xl text-roseMain">00</span>
+                        <span class="text-[10px] font-bold uppercase text-textWarm/70">Días</span>
+                    </div>
+                    <div class="bg-white rounded-xl py-2 shadow-sm border border-creamDark">
+                        <span id="hours" class="block font-round font-semibold text-2xl text-roseMain">00</span>
+                        <span class="text-[10px] font-bold uppercase text-textWarm/70">Horas</span>
+                    </div>
+                    <div class="bg-white rounded-xl py-2 shadow-sm border border-creamDark">
+                        <span id="minutes" class="block font-round font-semibold text-2xl text-roseMain">00</span>
+                        <span class="text-[10px] font-bold uppercase text-textWarm/70">Min</span>
+                    </div>
+                    <div class="bg-white rounded-xl py-2 shadow-sm border border-creamDark">
+                        <span id="seconds" class="block font-round font-semibold text-2xl text-roseMain">00</span>
+                        <span class="text-[10px] font-bold uppercase text-textWarm/70">Seg</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. ¿CUÁNDO Y DÓNDE? -->
+        <section class="soft-card rounded-[2rem] p-6 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-roseSoft/50 text-roseMain mb-3">
+                <i class="fa-solid fa-calendar-heart text-2xl"></i>
+                <i class="fa-regular fa-calendar-days text-xl"></i>
+            </div>
+            <h2 class="font-round font-semibold text-2xl text-roseDeep mb-4">
+                ¿Cuándo y Dónde?
+            </h2>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <div class="bg-cream rounded-2xl p-3 border border-creamDark">
+                    <i class="fa-regular fa-calendar text-beigeGold text-lg mb-1"></i>
+                    <p class="text-[11px] uppercase font-bold text-textWarm/60">Fecha</p>
+                    <p class="font-round font-semibold text-lg text-textWarm">10 de Enero</p>
+                </div>
+                <div class="bg-cream rounded-2xl p-3 border border-creamDark">
+                    <i class="fa-regular fa-clock text-beigeGold text-lg mb-1"></i>
+                    <p class="text-[11px] uppercase font-bold text-textWarm/60">Hora</p>
+                    <p class="font-round font-semibold text-lg text-textWarm">2:00 PM</p>
+                </div>
+            </div>
+
+            <div class="bg-cream rounded-2xl p-4 border border-creamDark mb-5">
+                <i class="fa-solid fa-location-dot text-roseMain text-lg mb-1"></i>
+                <p class="font-round font-semibold text-base text-textWarm">
+                    Salón Comunal San Andrés<br>Segundo Sector
+                </p>
+                <p class="text-xs font-medium text-textWarm/80 mt-1">
+                    Transversal 72 c bis 43 f - 08 sur
+                </p>
+            </div>
+
+            <a href="https://maps.app.goo.gl/cjvs9gTc1WDRypXW6?g_st=ic" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-roseMain hover:bg-roseDeep text-white font-round font-semibold text-base shadow-md hover:shadow-lg transition-all duration-300 active:scale-95">
+                <i class="fa-solid fa-location-dot"></i>
+                Ver ubicación en Google Maps
+            </a>
+        </section>
+
+        <!-- 3. COVER DE INGRESO -->
+        <section class="soft-card rounded-[2rem] p-6 text-center border-2 border-dashed border-beigeGold bg-white/90">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-cream text-beigeGold mb-3 border border-creamDark">
+                <i class="fa-solid fa-baby text-2xl"></i>
+            </div>
+            <h2 class="font-round font-semibold text-2xl text-beigeGold mb-2">
+                Cover de Ingreso
+            </h2>
+            <p class="text-sm font-medium text-textWarm leading-relaxed">
+                Un paquete de pañales de la medida de tu preferencia,
+                <strong class="text-roseDeep">etapas de 3 a 12 meses</strong>.
+            </p>
+            <p class="text-xs text-textWarm/70 mt-2 italic">
+                ¡Ese es tu pase para ingresar al Baby Shower!
+            </p>
+        </section>
+
+        <!-- 4. MESA DE REGALOS (WISHBOB) -->
+        <section class="soft-card rounded-[2rem] p-6 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-roseSoft/50 text-roseMain mb-3">
+                <i class="fa-solid fa-gift text-2xl"></i>
+            </div>
+            <h2 class="font-round font-semibold text-2xl text-roseDeep mb-2">
+                Mesa de Regalos
+            </h2>
+            <p class="text-sm font-medium text-textWarm mb-5 leading-relaxed">
+                Tu presencia es nuestro mejor regalo, pero si deseas tener un detalle especial, aquí puedes escoger el regalo que le quieres dar a Dulce María:
+            </p>
+
+            <a href="https://www.wishbob.com/ctgbeiypfk" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-beigeGold to-goldSoft hover:opacity-95 text-white font-round font-semibold text-base shadow-md hover:shadow-lg transition-all duration-300 active:scale-95">
+                <i class="fa-solid fa-heart"></i>
+                Escoger regalo para Dulce María
+            </a>
+        </section>
+
+        <!-- 5. CONFIRMACIÓN POR WHATSAPP -->
+        <section class="soft-card rounded-[2rem] p-6">
+            <div class="text-center mb-4">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#E7F8EE] text-[#25D366] mb-3">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                </div>
+                <h2 class="font-round font-semibold text-2xl text-roseDeep">
+                    Confirma tu Asistencia
+                </h2>
+                <p class="text-xs font-medium text-textWarm/80 mt-1">
+                    Déjanos tu nombre y cuántas personas te acompañan.
+                </p>
+            </div>
+
+            <form class="flex flex-col gap-3" onsubmit="return false;">
+                <div>
+                    <label for="guest-name" class="block text-xs font-bold text-textWarm uppercase tracking-wider mb-1 ml-1">
+                        Tu Nombre
+                    </label>
+                    <input type="text" id="guest-name" placeholder="Ej: Laura Gómez"
+                           class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-creamDark focus:border-roseMain focus:outline-none text-textWarm placeholder:text-textWarm/40 transition-colors">
+                </div>
+
+                <div>
+                    <label for="guest-companions" class="block text-xs font-bold text-textWarm uppercase tracking-wider mb-1 ml-1">
+                        ¿Cuántas personas te acompañan?
+                    </label>
+                    <select id="guest-companions"
+                            class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-creamDark focus:border-roseMain focus:outline-none text-textWarm transition-colors">
+                        <option value="0 (voy solo/a)">Voy solo/a</option>
+                        <option value="1 acompañante">1 acompañante</option>
+                        <option value="2 acompañantes">2 acompañantes</option>
+                        <option value="3 acompañantes">3 acompañantes</option>
+                        <option value="4 acompañantes">4 acompañantes</option>
+                        <option value="5 o más acompañantes">5 o más acompañantes</option>
+                    </select>
+                </div>
+
+                <!-- Enlace real <a> para asegurar compatibilidad total en celulares y navegadores -->
+                <a id="whatsapp-btn" href="https://wa.me/573007122466?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20Baby%20Shower%20de%20Dulce%20Mar%C3%ADa%20el%2010%20de%20enero.%20%F0%9F%92%95"
+                   target="_blank" rel="noopener noreferrer"
+                   class="mt-2 inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5a] text-white font-round font-semibold text-base shadow-md hover:shadow-lg transition-all duration-300 active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    Confirmar por WhatsApp
+                </a>
+            </form>
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="text-center pb-6 pt-2">
+            <!-- Arcoíris pastel minimalista en SVG -->
+            <div class="w-28 mx-auto mb-3 opacity-80">
+                <svg viewBox="0 0 120 65" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 60 A50 50 0 0 1 110 60" stroke="#F6D2D6" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M22 60 A38 38 0 0 1 98 60" stroke="#E5C38A" stroke-width="9" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M34 60 A26 26 0 0 1 86 60" stroke="#D9B99B" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M46 60 A14 14 0 0 1 74 60" stroke="#E898A2" stroke-width="7" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <p class="font-script text-2xl text-roseMain">¡Te esperamos!</p>
+            <p class="text-xs text-textWarm/60 mt-1">Con amor, la familia de Dulce María</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // 1. Mostrar notificación personalizada (sin alert)
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        // 2. Generar corazones y estrellitas flotantes
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-container');
+            const icons = ['fa-heart', 'fa-star'];
+            const colors = ['#E898A2', '#F6D2D6', '#D9B99B', '#E5C38A'];
+
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('i');
+                const icon = icons[Math.floor(Math.random() * icons.length)];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                el.className = `fa-solid ${icon} particle`;
+                el.style.color = color;
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.fontSize = `${Math.random() * 14 + 10}px`;
+                el.style.animationDuration = `${Math.random() * 12 + 10}s`;
+                el.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(el);
+            }
+        }
+
+        // 3. Cuenta regresiva hacia el próximo 10 de enero a las 2:00 PM
+        function startCountdown() {
+            function update() {
+                const now = new Date();
+                let targetYear = now.getFullYear();
+                let eventDate = new Date(targetYear, 0, 10, 14, 0, 0); // Enero es mes 0
+
+                if (now > eventDate) {
+                    eventDate = new Date(targetYear + 1, 0, 10, 14, 0, 0);
+                }
+
+                const diff = eventDate - now;
+                if (diff <= 0) {
+                    document.getElementById('days').textContent = '00';
+                    document.getElementById('hours').textContent = '00';
+                    document.getElementById('minutes').textContent = '00';
+                    document.getElementById('seconds').textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        // 4. Actualizar enlace de WhatsApp dinámicamente según nombre y acompañantes
+        function updateWhatsAppLink() {
+            const nameInput = document.getElementById('guest-name').value.trim();
+            const companions = document.getElementById('guest-companions').value;
+            const phoneNumber = '573007122466';
+
+            const message = nameInput
+                ? `¡Hola! Soy ${nameInput}. Confirmo mi asistencia al Baby Shower de Dulce María el 10 de enero. Voy con: ${companions}. 💕`
+                : `¡Hola! Confirmo mi asistencia al Baby Shower de Dulce María el 10 de enero. Voy con: ${companions}. 💕`;
+
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            document.getElementById('whatsapp-btn').href = whatsappUrl;
+        }
+
+        document.getElementById('guest-name').addEventListener('input', updateWhatsAppLink);
+        document.getElementById('guest-companions').addEventListener('change', updateWhatsAppLink);
+
+        document.getElementById('whatsapp-btn').addEventListener('click', function(e) {
+            const nameInput = document.getElementById('guest-name').value.trim();
+            if (!nameInput) {
+                e.preventDefault();
+                showToast('Por favor escribe tu nombre para confirmar.');
+            } else {
+                updateWhatsAppLink();
+            }
+        });
+
+        window.onload = function() {
+            createFloatingParticles();
+            startCountdown();
+            updateWhatsAppLink();
+        };
+    </script>
+</body>
+</html>
